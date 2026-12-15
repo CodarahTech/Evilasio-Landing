@@ -24,6 +24,14 @@ export function isMotionEnabled(): boolean {
   return document.documentElement.classList.contains('motion') && !prefersReducedMotion();
 }
 
+export function fallbackToStaticMotion(): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.classList.remove('motion');
+  document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+    el.classList.add('is-split-ready');
+  });
+}
+
 export interface DebouncedFn<T extends (...args: never[]) => void> {
   (...args: Parameters<T>): void;
   cancel: () => void;

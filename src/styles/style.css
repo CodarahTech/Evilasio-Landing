@@ -762,6 +762,11 @@ html.motion .faixa__group { flex-wrap: nowrap; padding-inline: 0 0.55em; }
 }
 .area__panel { overflow: hidden; }
 .area__panel[hidden] { display: none; }
+.areas .area:last-child .area__panel {
+  position: relative;
+  z-index: 1;
+  background: var(--papel);
+}
 .area__topics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1175,6 +1180,9 @@ html.motion .step__num:not(.is-lit) {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 0.8s var(--ease-expo), color 0.4s ease;
 }
+#contato .canal__link[href^="https://wa.me/"] {
+  white-space: nowrap;
+}
 .canal__arrow { font-size: 0.6em; transition: transform 0.7s var(--ease-expo); }
 @media (hover: hover) {
   .canal__link:hover { color: var(--oliva-clara); background-size: 100% 1px; }
@@ -1284,6 +1292,7 @@ html.motion [data-hero-fade] { opacity: 0; }
 html.motion .arch__gravura { opacity: 1; clip-path: inset(0 0 100% 0); }
 html.motion .arch__foto { opacity: 0; transform: scale(1.08); }
 html.motion .hero .orn path { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; }
+html.motion [data-split]:not(.is-split-ready) { opacity: 0; }
 
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
