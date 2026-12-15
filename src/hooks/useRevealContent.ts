@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from 'react';
-import { drawOn, ensureScrollTrigger, gsap, isMotionEnabled, safeEffect, ScrollTrigger } from '../lib/motion';
+import { ensureScrollTrigger, gsap, isMotionEnabled, safeEffect, ScrollTrigger } from '../lib/motion';
 
 function initReveals(root: HTMLElement) {
   const elements = Array.from(root.querySelectorAll('[data-reveal]:not(.tl-item)'));
@@ -119,8 +119,6 @@ function initTimeline(root: HTMLElement) {
       return;
     }
 
-    const river = Array.from(track.querySelectorAll('.timeline__rio path'));
-    drawOn(river);
     gsap.set(items, { opacity: 0, y: 40 });
     const shown = new Set<Element>();
     const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
@@ -157,7 +155,6 @@ function initTimeline(root: HTMLElement) {
     })
       .to(track, { x: () => -distance(), duration: 1 }, 0)
       .fromTo(engraving, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.8 }, 0.08)
-      .fromTo(river, { strokeDashoffset: () => 1 - Math.min(1, (viewport.clientWidth * 0.85) / track.scrollWidth) }, { strokeDashoffset: 0, duration: 1 }, 0)
       .fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
 
     let near = false;

@@ -1012,7 +1012,7 @@ html.motion .step__num:not(.is-lit) {
 .tl-item {
   position: relative;
   padding: 22px 0 26px 28px;
-  border-left: 1px solid var(--linha);
+  border-left: 1px solid var(--oliva);
 }
 .tl-item::before {
   content: "";
