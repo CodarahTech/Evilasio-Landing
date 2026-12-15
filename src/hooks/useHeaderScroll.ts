@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { gsap, isMotionEnabled, prefersReducedMotion, safeEffect } from '../lib/motion';
-import { getLenis } from './useLenis';
+import { getLenis, pushAnchorHistoryEntry, saveCurrentScrollAnchor } from './useLenis';
 
 export function useHeaderScroll(): void {
   useEffect(() => safeEffect(() => {
@@ -174,6 +174,8 @@ export function useHeaderScroll(): void {
       const toTop = hash === '#topo';
       const target = toTop ? document.body : document.querySelector<HTMLElement>(hash);
       if (!target) return;
+      saveCurrentScrollAnchor();
+      pushAnchorHistoryEntry(hash);
       const focusEl = toTop ? document.querySelector<HTMLElement>('#conteudo') : target;
       const lenis = getLenis();
       if (lenis && !reduce) {
@@ -188,7 +190,6 @@ export function useHeaderScroll(): void {
         });
       }
       if (focusEl) focusEl.focus({ preventScroll: true });
-      if (window.history.pushState) window.history.pushState(null, '', hash);
     };
 
     const onDocumentClick = (e: MouseEvent) => {
