@@ -1,0 +1,48 @@
+name: CI
+
+'on':
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      # Por padrão src/config/site.ts mantém noindex; para liberar domínio próprio/indexação depois,
+      # defina VITE_SITE_URL e VITE_INDEXAR em Repository variables (vars.VITE_SITE_URL / vars.VITE_INDEXAR).
+      - run: npm run build
+      - name: Verify prerendered dist/index.html
+        shell: bash
+        run: |
+          [ -f dist/index.html ] && [ ! -L dist/index.html ] && [ -s dist/index.html ] || {
+            echo "dist/index.html ausente, vazio ou link simbólico." >&2
+            exit 1
+          }
+          if grep -qF '<!--app-html-->' dist/index.html; then
+            echo "dist/index.html ainda contém o marcador <!--app-html-->." >&2
+            exit 1
+          fi
+          grep -qF 'Evilásio' dist/index.html || {
+            echo "dist/index.html não contém o título Evilásio." >&2
+            exit 1
+          }

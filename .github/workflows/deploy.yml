@@ -1,0 +1,144 @@
+name: Deploy
+
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      # Por padrão src/config/site.ts mantém noindex; quando VITE_SITE_URL e VITE_INDEXAR
+      # forem definidos em Settings -> Secrets and variables -> Actions -> Variables, o build usa os novos valores.
+      - run: npm run build
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_INDEXAR: ${{ vars.VITE_INDEXAR }}
+      - name: Verify prerendered dist/index.html and strip non-public files
+        shell: bash
+        run: |
+          [ -f dist/index.html ] && [ ! -L dist/index.html ] && [ -s dist/index.html ] || {
+            echo "dist/index.html ausente, vazio ou link simbólico." >&2
+            exit 1
+          }
+          if grep -qF '<!--app-html-->' dist/index.html; then
+            echo "dist/index.html ainda contém o marcador <!--app-html-->." >&2
+            exit 1
+          fi
+          grep -qF 'Evilásio' dist/index.html || {
+            echo "dist/index.html não contém o título Evilásio." >&2
+            exit 1
+          }
+          rm -rf dist/server
+          find dist -type f -name '*.map' -delete
+          symlink=$(find dist -type l -print -quit)
+          if [ -n "$symlink" ]; then
+            echo "dist contém link simbólico: $symlink" >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    name: Publish dist to deploy branch
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site
+      - name: Reject Git metadata in downloaded site
+        shell: bash
+        run: |
+          site="$GITHUB_WORKSPACE/site"
+          git_entry=$(find "$site" -iname .git -print -quit)
+          if [ -n "$git_entry" ]; then
+            echo "The site artifact contains a .git entry." >&2
+            exit 1
+          fi
+      - name: Publish built site to deploy branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          validar_release() {
+            local dir=$1 link
+            [ -f "$dir/index.html" ] && [ ! -L "$dir/index.html" ] && [ -s "$dir/index.html" ] || return 1
+            link=$(find "$dir" -type l -print -quit) || return 1
+            [ -z "$link" ] || return 1
+            ! grep -qF '<!--app-html-->' "$dir/index.html" || return 1
+            grep -qF 'Evilásio' "$dir/index.html" || return 1
+          }
+
+          deploy_dir=$(mktemp -d "$RUNNER_TEMP/evilasio-deploy.XXXXXX")
+          cd "$deploy_dir"
+          git init -b deploy
+          cp -a -- "$GITHUB_WORKSPACE/site/." .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config credential.helper '!gh auth git-credential'
+          git remote add origin "https://github.com/$GH_REPO.git"
+          git add --force --all
+          git commit -m "chore: publicando build de produção (${SOURCE_SHA:0:7})"
+
+          # A Sephira extrai com git archive e rejeita qualquer link simbólico.
+          release=$(mktemp -d "$RUNNER_TEMP/evilasio-release.XXXXXX")
+          git archive --format=tar HEAD |
+            tar --extract --directory="$release" --no-same-owner --no-same-permissions
+          if ! validar_release "$release"; then
+            echo "The archived site failed static release validation." >&2
+            exit 1
+          fi
+
+          deploy_ref=refs/heads/deploy
+          published_sha=
+          published_ref=$(git ls-remote --refs origin "$deploy_ref")
+          if [ -n "$published_ref" ]; then
+            git fetch --quiet --depth=1 origin "$deploy_ref:refs/remotes/origin/deploy"
+            published_sha=$(git rev-parse --verify 'refs/remotes/origin/deploy^{commit}')
+            published_tree=$(git rev-parse "$published_sha^{tree}")
+            built_tree=$(git rev-parse 'HEAD^{tree}')
+            if [ "$built_tree" = "$published_tree" ]; then
+              echo "The deploy branch already has this site. Skipping push."
+              exit 0
+            fi
+          fi
+
+          current=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [ "$current" != "$SOURCE_SHA" ]; then
+            echo "A newer commit is on main. Skipping this build."
+            exit 0
+          fi
+          # An empty expected SHA requires the remote ref to be absent.
+          git push --force-with-lease="$deploy_ref:$published_sha" origin "HEAD:$deploy_ref"
