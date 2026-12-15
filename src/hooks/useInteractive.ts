@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { gsap, isFinePointer, isMotionEnabled } from '../lib/motion';
+import { gsap, isFinePointer, isMotionEnabled, safeEffect } from '../lib/motion';
 
 function rollify(el: HTMLElement): () => void {
   const original = el.textContent ?? '';
@@ -31,7 +31,7 @@ function rollify(el: HTMLElement): () => void {
 }
 
 export function useInteractive(): void {
-  useEffect(() => {
+  useEffect(() => safeEffect(() => {
     let disposed = false;
     const cleanups: Array<() => void> = [];
     const motion = isMotionEnabled();
@@ -127,5 +127,5 @@ export function useInteractive(): void {
       disposed = true;
       cleanups.forEach((fn) => fn());
     };
-  }, []);
+  }, 'useInteractive'), []);
 }

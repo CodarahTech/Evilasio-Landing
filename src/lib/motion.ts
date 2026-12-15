@@ -32,6 +32,20 @@ export function fallbackToStaticMotion(): void {
   });
 }
 
+export function safeEffect(
+  setup: () => void | (() => void),
+  label = 'effect',
+): () => void {
+  try {
+    const cleanup = setup();
+    return typeof cleanup === 'function' ? cleanup : () => {};
+  } catch (err) {
+    console.error(`[${label}]`, err);
+    fallbackToStaticMotion();
+    return () => {};
+  }
+}
+
 export interface DebouncedFn<T extends (...args: never[]) => void> {
   (...args: Parameters<T>): void;
   cancel: () => void;

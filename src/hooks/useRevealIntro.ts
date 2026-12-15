@@ -90,7 +90,8 @@ export function useHeroIntro(rootRef: RefObject<HTMLElement | null>): void {
       }, rootRef);
 
       (window as Window & { __motionReady?: boolean }).__motionReady = true;
-    } catch {
+    } catch (err) {
+      console.error('[useHeroIntro]', err);
       ctx?.revert();
       fallbackToStaticMotion();
       return;
@@ -212,7 +213,8 @@ export function useDestaqueReveal(
           );
         });
       }, rootRef);
-    } catch {
+    } catch (err) {
+      console.error('[useDestaqueReveal]', err);
       io?.disconnect();
       wordsCtx.current?.revert();
       staticCtx?.revert();
@@ -347,7 +349,8 @@ export function useRevealShared(): void {
             });
           });
           ScrollTrigger.refresh();
-        } catch {
+        } catch (err) {
+          console.error('[useRevealShared:initTitles]', err);
           fallbackToStaticMotion();
         }
       };
@@ -355,7 +358,8 @@ export function useRevealShared(): void {
       fontsTimer = setTimeout(initTitles, 2000);
       const fontsReady = document.fonts?.ready ?? Promise.resolve();
       void fontsReady.then(initTitles);
-    } catch {
+    } catch (err) {
+      console.error('[useRevealShared]', err);
       if (fontsTimer !== undefined) clearTimeout(fontsTimer);
       titleCleanups.forEach((fn) => fn());
       ctx?.revert();

@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from 'react';
-import { drawOn, ensureScrollTrigger, gsap, isMotionEnabled, ScrollTrigger } from '../lib/motion';
+import { drawOn, ensureScrollTrigger, gsap, isMotionEnabled, safeEffect, ScrollTrigger } from '../lib/motion';
 
 function initReveals(root: HTMLElement) {
   const elements = Array.from(root.querySelectorAll('[data-reveal]:not(.tl-item)'));
@@ -179,7 +179,7 @@ function initTimeline(root: HTMLElement) {
 }
 
 export function useRevealContent(section: RefObject<HTMLElement | null>, mode: 'reveals' | 'steps' | 'timeline') {
-  useEffect(() => {
+  useEffect(() => safeEffect(() => {
     const root = section.current;
     if (!root) return;
 
@@ -194,5 +194,5 @@ export function useRevealContent(section: RefObject<HTMLElement | null>, mode: '
       revertTimeline?.();
       revertReveals?.();
     };
-  }, [mode, section]);
+  }, 'useRevealContent'), [mode, section]);
 }

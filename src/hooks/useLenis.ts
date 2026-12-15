@@ -56,7 +56,8 @@ export function useLenis(): void {
           if (!cancelled) ScrollTrigger.refresh();
         });
       }
-    } catch {
+    } catch (err) {
+      console.error('[useLenis]', err);
       fallbackToStaticMotion();
       return;
     }
