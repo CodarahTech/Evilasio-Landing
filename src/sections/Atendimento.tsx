@@ -9,7 +9,7 @@ export function Atendimento() {
     <section className="atendimento section" id="atendimento" ref={section} aria-labelledby="atendimento-title" tabIndex={-1}>
       <div className="wrap">
         <header className="section-head section-head--stack">
-          <h2 className="h2" id="atendimento-title" data-split="">Como funciona o atendimento <em>online</em></h2>
+          <h2 className="h2" id="atendimento-title" data-split="">Como funciona o atendimento</h2>
         </header>
 
         <div className="steps" data-steps="">
@@ -22,13 +22,13 @@ export function Atendimento() {
             </li>
             <li className="step">
               <span className="step__num" aria-hidden="true">02</span>
-              <h3 className="step__title">Conversa por vídeo</h3>
-              <p>Na videochamada, você explica a situação e tira suas dúvidas.</p>
+              <h3 className="step__title">Conversa presencial ou online</h3>
+              <p>A conversa pode ser presencial, com agendamento, ou por videochamada.</p>
             </li>
             <li className="step">
               <span className="step__num" aria-hidden="true">03</span>
               <h3 className="step__title">Documentos</h3>
-              <p>Os documentos são enviados por foto ou arquivo, pelo celular.</p>
+              <p>Os documentos podem ser apresentados no atendimento ou enviados por foto ou arquivo.</p>
             </li>
             <li className="step">
               <span className="step__num" aria-hidden="true">04</span>

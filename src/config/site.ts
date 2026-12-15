@@ -10,7 +10,7 @@ export interface SiteConfig {
 
 export const SITE_TITLE = 'Raimundo Evilásio Lima dos Santos · Advogado · OAB/AC 7374';
 export const SITE_DESCRIPTION =
-  'Atendimento online em Direito de Família e Sucessões, Direito Previdenciário e Direito do Consumidor.';
+  'Atendimento presencial mediante agendamento ou online em Direito de Família e Sucessões, Direito Previdenciário e Direito do Consumidor.';
 
 export function resolveSiteConfig(env: SiteEnv): SiteConfig {
   const rawUrl = env.VITE_SITE_URL;

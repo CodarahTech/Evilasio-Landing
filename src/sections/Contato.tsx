@@ -29,7 +29,7 @@ export function Contato() {
       </div>
       <div className="wrap">
         <h2 className="h2 h2--xl" id="contato-title" data-split="">Agende um <em>atendimento</em></h2>
-        <p className="contato__lead" data-reveal="">O atendimento é feito online. Use um dos canais abaixo.</p>
+        <p className="contato__lead" data-reveal="">O atendimento pode ser presencial, mediante agendamento, ou online. Fale por um dos canais abaixo para combinar data e horário.</p>
 
         <dl className="canais">
           <div className="canal" data-reveal="">
@@ -50,8 +50,8 @@ export function Contato() {
             </dd>
           </div>
           <div className="canal" data-reveal="">
-            <dt>Endereço</dt>
-            <dd><span className="canal__text">Atendimento online · Cruzeiro do Sul, Acre</span></dd>
+            <dt>Localização</dt>
+            <dd><span className="canal__text">Cruzeiro do Sul, Acre · presencial com agendamento ou online</span></dd>
           </div>
         </dl>
       </div>

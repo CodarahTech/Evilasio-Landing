@@ -15,7 +15,7 @@ export function Trajetoria() {
             <div className="formacao" data-reveal="">
               <h3 className="formacao__title">Formação</h3>
               <ul className="formacao__list">
-                <li>Direito</li>
+                <li>Direito — UFAC</li>
                 <li>Letras/Vernáculo — UFAC</li>
                 <li>Pós-graduação em Estudos Linguísticos e Literários — UFAC</li>
                 <li>Pós-graduação em PROEJA — IFAM</li>

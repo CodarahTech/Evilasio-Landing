@@ -38,7 +38,7 @@ export function Areas() {
         <div className="areas__grid">
           <figure className="areas__figure">
             <div className="plate">
-              <img data-parallax="4" src="/img/gravura-retrato.webp" width="1000" height="1500" loading="lazy" decoding="async"
+              <img data-parallax="4" src="/img/gravura-retrato-refinada.webp" width="1000" height="1500" loading="lazy" decoding="async"
                    alt="Retrato em gravura de linhas de Raimundo Evilásio Lima dos Santos, de terno e gravata." />
             </div>
             {/* ORN:retrato */}
