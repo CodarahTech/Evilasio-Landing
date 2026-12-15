@@ -20,7 +20,11 @@
       r.classList.add('js');
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         r.classList.add('motion');
-        setTimeout(function () { if (!window.__motionReady) r.classList.remove('motion'); }, 4000);
+        setTimeout(function () {
+          var h = d.querySelector('.hero [data-hero-fade]');
+          var stuck = h && getComputedStyle(h).opacity === '0';
+          if (!window.__motionReady || stuck) r.classList.remove('motion');
+        }, 4000);
       }
     })(document);
   </script>
