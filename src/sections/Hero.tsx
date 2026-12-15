@@ -33,8 +33,8 @@ export function Hero() {
             </span>
           </h1>
           <p className="hero__lead" data-hero-fade="">
-            Atendimento online em Direito de Família e Sucessões, Direito Previdenciário e Direito
-            do Consumidor.
+            Atendimento presencial, mediante agendamento, e online em Direito de Família e
+            Sucessões, Direito Previdenciário e Direito do Consumidor.
           </p>
           <div className="hero__ctas" data-hero-fade="">
             <a

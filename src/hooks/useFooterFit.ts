@@ -15,7 +15,7 @@ export function useFooterFit(): void {
         line.style.width = 'max-content';
         const w = line.getBoundingClientRect().width;
         line.style.width = '';
-        if (w > 0) line.style.fontSize = `${(100 * box) / w * 0.985}px`;
+        if (w > 0) line.style.fontSize = `${(100 * box) / w * 0.94}px`;
       });
     };
 

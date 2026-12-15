@@ -444,13 +444,13 @@ html:not(.js) .menu-toggle { display: none !important; }
 }
 .hero__title {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(3.3rem, 1.6rem + 6.4vw, 7.5rem); /* 53px → 120px */
+  font-weight: 500;
+  font-size: clamp(3.4rem, 1.7rem + 6.5vw, 7.6rem);
   line-height: 0.98;
   letter-spacing: -0.025em;
   color: var(--vinho);
 }
-.hero__title em { color: var(--oliva); font-weight: 400; }
+.hero__title em { color: var(--oliva); font-weight: 500; }
 .hero__title .mask:nth-child(2),
 .hero__title .mask:nth-child(4) { padding-left: 0.62em; }
 
@@ -612,8 +612,8 @@ html.motion .faixa__group { flex-wrap: nowrap; padding-inline: 0 0.55em; }
    ========================================================================== */
 .h2 {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 1.4rem + 4.4vw, 6.5rem);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 1.5rem + 4.6vw, 6.8rem);
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--vinho);
@@ -621,6 +621,21 @@ html.motion .faixa__group { flex-wrap: nowrap; padding-inline: 0 0.55em; }
 }
 .h2 em { color: var(--oliva); }
 .h2--xl { font-size: clamp(3.1rem, 1.4rem + 7.2vw, 10rem); }
+
+/* Reforço discreto nas hastes finas da tipografia de títulos, sem alterar a fonte. */
+h1, h2, h3,
+.menu__nav a,
+.wordmark__name,
+.faixa__group,
+.area__title,
+.destaque__frase,
+.step__num,
+.tl-item__ano,
+.trajetoria__final,
+.canal__link,
+.canal__text {
+  -webkit-text-stroke: 0.25px currentColor;
+}
 
 .section-head {
   display: grid;
@@ -879,15 +894,16 @@ html.motion .faixa__group { flex-wrap: nowrap; padding-inline: 0 0.55em; }
   background: var(--vinho);
   color: var(--papel);
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 26px;
+  font-weight: 500;
   font-variant-numeric: lining-nums;
   transition: background-color 0.6s var(--ease-expo), color 0.6s var(--ease-expo), border-color 0.6s var(--ease-expo), transform 0.8s var(--ease-expo);
 }
 .step__title {
   margin-bottom: 12px;
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(24px, 1rem + 0.9vw, 32px);
+  font-weight: 500;
+  font-size: clamp(25px, 1.05rem + 1vw, 34px);
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--vinho);
@@ -1011,7 +1027,8 @@ html.motion .step__num:not(.is-lit) {
   display: block;
   margin-bottom: 8px;
   font-family: var(--serif);
-  font-size: clamp(44px, 1.6rem + 2.4vw, 76px);
+  font-size: clamp(48px, 1.7rem + 2.5vw, 80px);
+  font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--vinho);
@@ -1055,7 +1072,8 @@ html.motion .step__num:not(.is-lit) {
   max-width: 26ch;
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(26px, 1rem + 1.6vw, 40px);
+  font-size: clamp(28px, 1.05rem + 1.8vw, 44px);
+  font-weight: 500;
   line-height: 1.2;
   color: var(--vinho);
 }
@@ -1086,8 +1104,6 @@ html.motion .step__num:not(.is-lit) {
   html.motion .trajetoria__viewport {
     position: relative; overflow: hidden; height: 100%;
     display: flex; flex-direction: column; justify-content: center;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 100%);
   }
   html.motion .timeline { width: max-content; padding-right: 12vw; will-change: transform; }
   html.motion .timeline__rio {
@@ -1167,7 +1183,8 @@ html.motion .step__num:not(.is-lit) {
 }
 .canal__link, .canal__text {
   font-family: var(--serif);
-  font-size: clamp(22px, 0.9rem + 2.6vw, 52px);
+  font-size: clamp(24px, 1rem + 2.8vw, 54px);
+  font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.015em;
   overflow-wrap: anywhere;
@@ -1229,7 +1246,8 @@ html:not(.js) .copy { display: none; }
 .footer-mark {
   display: grid;
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 500;
+  -webkit-text-stroke: 0.65px currentColor;
   line-height: 0.84;
   letter-spacing: -0.02em;
   color: var(--papel);
