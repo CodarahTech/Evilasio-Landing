@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { debounce, ensureScrollTrigger, gsap, isMotionEnabled, ScrollTrigger } from '../lib/motion';
+import { debounce, ensureScrollTrigger, gsap, isMotionEnabled, safeEffect, ScrollTrigger } from '../lib/motion';
 
 export function useFooterFit(): void {
-  useEffect(() => {
+  useEffect(() => safeEffect(() => {
     const fitLines = Array.from(document.querySelectorAll<HTMLElement>('[data-fit]'));
     if (fitLines.length === 0) return;
 
@@ -83,5 +83,5 @@ export function useFooterFit(): void {
         line.style.width = '';
       });
     };
-  }, []);
+  }, 'useFooterFit'), []);
 }

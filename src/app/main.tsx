@@ -11,6 +11,14 @@ function mount(): void {
     throw new Error('Elemento #root ausente.');
   }
 
+  const staticFallbackHtml = root.innerHTML;
+  const restoreStaticContent = () => {
+    fallbackToStaticMotion();
+    if (!root.querySelector('main') && staticFallbackHtml) {
+      root.innerHTML = staticFallbackHtml;
+    }
+  };
+
   try {
     hydrateRoot(
       root,
@@ -18,14 +26,18 @@ function mount(): void {
         <App />
       </StrictMode>,
       {
-        onUncaughtError: () => {
-          fallbackToStaticMotion();
+        onUncaughtError: (error, errorInfo) => {
+          console.error('[hydrateRoot:uncaught]', error, errorInfo);
+          restoreStaticContent();
         },
-        onRecoverableError: () => {},
+        onRecoverableError: (error, errorInfo) => {
+          console.error('[hydrateRoot:recoverable]', error, errorInfo);
+        },
       },
     );
-  } catch {
-    fallbackToStaticMotion();
+  } catch (error) {
+    console.error('[hydrateRoot:sync]', error);
+    restoreStaticContent();
   }
 }
 

@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { gsap, isMotionEnabled, prefersReducedMotion } from '../lib/motion';
+import { gsap, isMotionEnabled, prefersReducedMotion, safeEffect } from '../lib/motion';
 import { getLenis } from './useLenis';
 
 export function useHeaderScroll(): void {
-  useEffect(() => {
+  useEffect(() => safeEffect(() => {
     const header = document.querySelector<HTMLElement>('[data-header]');
     if (!header) return;
 
@@ -244,5 +244,5 @@ export function useHeaderScroll(): void {
       getLenis()?.start();
       document.body.style.overflow = '';
     };
-  }, []);
+  }, 'useHeaderScroll'), []);
 }

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
-import { isFinePointer, isMotionEnabled } from '../lib/motion';
+import { isFinePointer, isMotionEnabled, safeEffect } from '../lib/motion';
 
 export function useLens(): void {
-  useEffect(() => {
+  useEffect(() => safeEffect(() => {
     if (!isFinePointer()) return;
     const fig = document.querySelector<HTMLElement>('[data-lens]');
     const layer = document.querySelector<HTMLElement>('[data-lens-layer]');
@@ -73,5 +73,5 @@ export function useLens(): void {
       ring.style.removeProperty('transform');
       ring.style.removeProperty('opacity');
     };
-  }, []);
+  }, 'useLens'), []);
 }

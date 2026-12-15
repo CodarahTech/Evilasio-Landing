@@ -1,11 +1,11 @@
 import { useEffect, type RefObject } from 'react';
-import { debounce, ensureScrollTrigger, gsap, isMotionEnabled, ScrollTrigger } from '../lib/motion';
+import { debounce, ensureScrollTrigger, gsap, isMotionEnabled, safeEffect, ScrollTrigger } from '../lib/motion';
 
 export function useMarquee(
   wrapRef: RefObject<HTMLDivElement | null>,
   trackRef: RefObject<HTMLDivElement | null>,
 ): void {
-  useEffect(() => {
+  useEffect(() => safeEffect(() => {
     if (!isMotionEnabled()) return;
     const wrap = wrapRef.current;
     const track = trackRef.current;
@@ -87,5 +87,5 @@ export function useMarquee(
       track.querySelectorAll('.faixa__group[aria-hidden]').forEach((g) => g.remove());
       track.style.transform = '';
     };
-  }, [wrapRef, trackRef]);
+  }, 'useMarquee'), [wrapRef, trackRef]);
 }

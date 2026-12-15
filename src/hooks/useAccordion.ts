@@ -1,8 +1,8 @@
 import { useEffect, type RefObject } from 'react';
-import { ensureScrollTrigger, gsap, isMotionEnabled, ScrollTrigger } from '../lib/motion';
+import { ensureScrollTrigger, gsap, isMotionEnabled, safeEffect, ScrollTrigger } from '../lib/motion';
 
 export function useAccordion(section: RefObject<HTMLElement | null>) {
-  useEffect(() => {
+  useEffect(() => safeEffect(() => {
     const root = section.current;
     if (!root) return;
 
@@ -74,5 +74,5 @@ export function useAccordion(section: RefObject<HTMLElement | null>) {
       context.revert();
       cleanups.forEach((cleanup) => cleanup?.());
     };
-  }, [section]);
+  }, 'useAccordion'), [section]);
 }
