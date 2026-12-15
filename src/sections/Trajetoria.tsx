@@ -11,7 +11,7 @@ export function Trajetoria() {
         <header className="trajetoria__head">
           <h2 className="h2" id="trajetoria-title" data-split="">Do Seringal Boa&nbsp;Fé ao <em>Direito</em></h2>
           <div className="trajetoria__intro">
-            <p className="trajetoria__text" data-reveal="">Raimundo Evilásio nasceu no Seringal Boa Fé, em Ipixuna, no Amazonas, e vive no Acre desde 1982. Antes da advocacia, foi professor e conselheiro tutelar. Hoje atua na defesa de direitos individuais nas áreas de família e sucessões, previdência e consumo.</p>
+            <p className="trajetoria__text" data-reveal="">É o segundo mais velho de sete irmãos e vive em Cruzeiro do Sul desde 1982, quando sua família migrou para o Acre. Sua trajetória reúne educação, serviço público e advocacia, com atuação na defesa de direitos individuais e difusos.</p>
             <div className="formacao" data-reveal="">
               <h3 className="formacao__title">Formação</h3>
               <ul className="formacao__list">
@@ -49,14 +49,16 @@ export function Trajetoria() {
               {/* /ORN */}
             </div>
             <ol className="timeline__list">
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1976</span><p>Nasce no Seringal Boa Fé, em Ipixuna (AM), o segundo de sete irmãos.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1982</span><p>A família se muda para Cruzeiro do Sul, no Acre.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1990</span><p>Entra para o Seminário Diocesano, onde estuda por nove anos, até a Filosofia.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1998</span><p>Começa a lecionar. Foi professor até 2006.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2000</span><p>Cursa Letras/Vernáculo na UFAC, até 2004.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2003</span><p>Integra a primeira turma do Conselho Tutelar de Cruzeiro do Sul, até 2004.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1976</span><p>Nasce em 5 de março, no Seringal Boa Fé, em Ipixuna (AM).</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1982</span><p>A família migra para Cruzeiro do Sul. Desde então, vive no Acre.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">Escolas</span><p>Cursa as séries iniciais nas Escolas Rodrigues Alves e Craveiro Costa.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1990</span><p>Inicia nove anos de seminário. Nos Seminários Menor e Maior Diocesanos, estuda da 7ª série à Filosofia.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1998</span><p>Começa a lecionar; atua como professor até 2006.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2000</span><p>Cursa Letras/Vernáculo na UFAC, entre 2000 e 2004.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2003</span><p>É eleito para a primeira turma do Conselho Tutelar de Cruzeiro do Sul e atua até 2004.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2006</span><p>Passa a atuar como Gestor de Políticas Públicas do Governo do Acre. Trabalha no Instituto Dom Moacyr e na Defensoria Pública; hoje, na Secretaria da Fazenda.</p></li>
               <li className="tl-item" data-reveal=""><span className="tl-item__ano">2015</span><p>Recebe o título de cidadão cruzeirense.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano"><em>Hoje</em></span><p>Advogado inscrito na OAB/AC sob o nº 7374.</p></li>
+              <li className="tl-item" data-reveal=""><span className="tl-item__ano"><em>Hoje</em></span><p>Advogado inscrito na OAB/AC sob o nº 7374. Atua em Direito Civil, Família e Sucessões, Consumidor e Previdenciário.</p></li>
             </ol>
           </div>
           <div className="pin-progress" aria-hidden="true"><span data-pin-progress=""></span></div>
