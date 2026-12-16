@@ -67,11 +67,11 @@ export function useMarquee(
     wrap.addEventListener('pointerleave', onLeave);
 
     const tick = (_time: number, dt: number) => {
-      if (!active || !gw) return;
+      if (!active || !gw || !isMotionEnabled()) return;
       boost += (0 - boost) * 0.05;
       x += dir * BASE * (1 + boost) * hover.f * (dt / 1000);
       x = ((x % gw) - gw) % gw;
-      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      track.style.setProperty('--faixa-x', `${x.toFixed(2)}px`);
     };
     gsap.ticker.add(tick);
 
@@ -85,7 +85,7 @@ export function useMarquee(
       gsap.ticker.remove(tick);
       st.kill();
       track.querySelectorAll('.faixa__group[aria-hidden]').forEach((g) => g.remove());
-      track.style.transform = '';
+      track.style.removeProperty('--faixa-x');
     };
   }, 'useMarquee'), [wrapRef, trackRef]);
 }

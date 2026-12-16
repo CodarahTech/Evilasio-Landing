@@ -7,30 +7,15 @@ export function Trajetoria() {
 
   return (
     <section className="trajetoria section" id="trajetoria" ref={section} aria-labelledby="trajetoria-title" tabIndex={-1}>
-      <div className="wrap">
+      <div className="wrap trajetoria__layout">
         <header className="trajetoria__head">
           <h2 className="h2" id="trajetoria-title" data-split="">Do Seringal Boa&nbsp;Fé ao <em>Direito</em></h2>
-          <div className="trajetoria__intro">
-            <p className="trajetoria__text" data-reveal="">É o segundo mais velho de sete irmãos e vive em Cruzeiro do Sul desde 1982, quando sua família migrou para o Acre. Sua trajetória reúne educação, serviço público e advocacia, com atuação na defesa de direitos individuais e difusos.</p>
-            <div className="formacao" data-reveal="">
-              <h3 className="formacao__title">Formação</h3>
-              <ul className="formacao__list">
-                <li>Direito — UFAC</li>
-                <li>Letras/Vernáculo — UFAC</li>
-                <li>Pós-graduação em Estudos Linguísticos e Literários — UFAC</li>
-                <li>Pós-graduação em PROEJA — IFAM</li>
-                <li>Pós-graduação em Gestão em Educação Profissional — IFPR</li>
-              </ul>
-            </div>
-          </div>
         </header>
-      </div>
 
-      <div className="trajetoria__pin" data-pin="">
         <figure className="trajetoria__figure" data-lens="">
           <img className="trajetoria__foto" src="/img/foto-sentado.webp" width="1000" height="1500" loading="lazy" decoding="async"
                alt="Raimundo Evilásio Lima dos Santos sentado numa poltrona, de terno escuro e gravata." />
-          <div className="trajetoria__gravura" data-pin-gravura="" aria-hidden="true">
+          <div className="trajetoria__gravura" data-journey-engraving="" aria-hidden="true">
             <img src="/img/gravura-sentado.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="" />
           </div>
           <div className="lens" aria-hidden="true" data-lens-layer="">
@@ -39,33 +24,37 @@ export function Trajetoria() {
           <span className="lens-ring" aria-hidden="true" data-lens-ring=""></span>
         </figure>
 
-        <div className="trajetoria__viewport" data-pin-viewport="">
-          <div className="timeline" data-pin-track="">
-            <div className="timeline__rio" aria-hidden="true">
-              {/* ORN:jurua */}
-              <svg className="orn orn--jurua" viewBox="0 0 3200 80" aria-hidden="true" focusable="false" preserveAspectRatio="none">
-                <path className="orn-river" d="M0 45.9C10 46.7 40 49.5 60 50.7C80 51.8 100 52.4 120 52.6C140 52.9 160 52.5 180 52.2C200 51.8 220 51 240 50.5C260 49.9 280 49.2 300 48.9C320 48.6 340 48.5 360 48.7C380 48.9 400 49.5 420 50.3C440 51 460 52.2 480 53.1C500 54 520 55.2 540 56C560 56.7 580 57.3 600 57.3C620 57.4 640 57 660 56.1C680 55.1 700 53.6 720 51.7C740 49.9 760 47.3 780 44.9C800 42.4 820 39.5 840 36.9C860 34.4 880 31.7 900 29.7C920 27.6 940 25.8 960 24.7C980 23.5 1000 22.8 1020 22.7C1040 22.5 1060 22.9 1080 23.5C1100 24.1 1120 25.2 1140 26.1C1160 27.1 1180 28.3 1200 29.1C1220 29.9 1240 30.7 1260 31.1C1280 31.4 1300 31.5 1320 31.3C1340 31.1 1360 30.5 1380 30C1400 29.5 1420 28.6 1440 28.2C1460 27.8 1480 27.3 1500 27.3C1520 27.4 1540 27.8 1560 28.7C1580 29.6 1600 31 1620 32.8C1640 34.5 1660 36.9 1680 39.3C1700 41.7 1720 44.5 1740 47C1760 49.5 1780 52.1 1800 54.1C1820 56.1 1840 57.9 1860 59C1880 60.1 1900 60.7 1920 60.8C1940 60.8 1960 60.2 1980 59.4C2000 58.5 2020 57.1 2040 55.7C2060 54.4 2080 52.7 2100 51.3C2120 50 2140 48.6 2160 47.7C2180 46.8 2200 46.1 2220 45.8C2240 45.4 2260 45.5 2280 45.6C2300 45.8 2320 46.3 2340 46.5C2360 46.8 2380 47.2 2400 47.1C2420 47 2440 46.8 2460 46C2480 45.2 2500 44.1 2520 42.5C2540 41 2560 38.9 2580 36.7C2600 34.6 2620 32 2640 29.7C2660 27.5 2680 25 2700 23.2C2720 21.3 2740 19.6 2760 18.7C2780 17.7 2800 17.2 2820 17.4C2840 17.5 2860 18.3 2880 19.4C2900 20.5 2920 22.3 2940 24C2960 25.7 2980 27.9 3000 29.7C3020 31.5 3040 33.5 3060 34.9C3080 36.3 3100 37.5 3120 38.3C3140 39.1 3170 39.4 3180 39.6" pathLength="1" />
-              </svg>
-              {/* /ORN */}
-            </div>
-            <ol className="timeline__list">
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1976</span><p>Nasce em 5 de março, no Seringal Boa Fé, em Ipixuna (AM).</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1982</span><p>A família migra para Cruzeiro do Sul. Desde então, vive no Acre.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">Escolas</span><p>Cursa as séries iniciais nas Escolas Rodrigues Alves e Craveiro Costa.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1990</span><p>Inicia nove anos de seminário. Nos Seminários Menor e Maior Diocesanos, estuda da 7ª série à Filosofia.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">1998</span><p>Começa a lecionar; atua como professor até 2006.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2000</span><p>Cursa Letras/Vernáculo na UFAC, entre 2000 e 2004.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2003</span><p>É eleito para a primeira turma do Conselho Tutelar de Cruzeiro do Sul e atua até 2004.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2006</span><p>Passa a atuar como Gestor de Políticas Públicas do Governo do Acre. Trabalha no Instituto Dom Moacyr e na Defensoria Pública; hoje, na Secretaria da Fazenda.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano">2015</span><p>Recebe o título de cidadão cruzeirense.</p></li>
-              <li className="tl-item" data-reveal=""><span className="tl-item__ano"><em>Hoje</em></span><p>Advogado inscrito na OAB/AC sob o nº 7374. Atua em Direito Civil, Família e Sucessões, Consumidor e Previdenciário.</p></li>
-            </ol>
+        <div className="trajetoria__story">
+          <svg className="trajetoria__river" viewBox="0 0 10 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M5 0C5 48 7 63 6 104S3 166 4 204 7 264 6 306 3 369 4 408 7 465 6 510 4 564 5 600" />
+          </svg>
+          <p className="trajetoria__text" data-reveal="">Nascido no Seringal Boa Fé, em Ipixuna (AM), mudou-se com a família para Cruzeiro do Sul em 1982. Segundo mais velho de sete irmãos, construiu uma trajetória na educação, no serviço público e na advocacia, com atuação na defesa de direitos individuais e difusos.</p>
+          <ol className="timeline__list">
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">1976</span><p>Nasce em 5 de março, no Seringal Boa Fé, em Ipixuna (AM).</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">1982</span><p>A família migra para Cruzeiro do Sul. Desde então, vive no Acre.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano tl-item__ano--texto">Escolas públicas</span><p>Estudou as séries iniciais em escolas públicas: Rodrigues Alves e Craveiro Costa.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">1990</span><p>Inicia nove anos de seminário. Nos Seminários Menor e Maior Diocesanos, estuda da 7ª série à Filosofia.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">1998</span><p>Começa a lecionar; atua como professor até 2006.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">2000</span><p>Cursa Letras/Vernáculo na UFAC, entre 2000 e 2004.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">2003</span><p>É eleito para a primeira turma do Conselho Tutelar de Cruzeiro do Sul e atua até 2004.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">2006</span><p>Passa a atuar como Gestor de Políticas Públicas do Governo do Acre. Trabalha no Instituto Dom Moacyr e na Defensoria Pública; hoje, na Secretaria da Fazenda.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano">2015</span><p>Recebe o título de cidadão cruzeirense.</p></li>
+            <li className="tl-item" data-reveal=""><span className="tl-item__ano"><em>Hoje</em></span><p>Advogado inscrito na OAB/AC sob o nº 7374. Atua em Direito Civil, Família e Sucessões, Consumidor e Previdenciário.</p></li>
+          </ol>
+          <div className="formacao" data-reveal="">
+            <h3 className="formacao__title">Formação</h3>
+            <ul className="formacao__list">
+              <li>Direito — UFAC</li>
+              <li>Letras/Vernáculo — UFAC</li>
+              <li>Pós-graduação em Estudos Linguísticos e Literários — UFAC</li>
+              <li>Pós-graduação em PROEJA — IFAM</li>
+              <li>Pós-graduação em Gestão em Educação Profissional — IFPR</li>
+            </ul>
           </div>
-          <div className="pin-progress" aria-hidden="true"><span data-pin-progress=""></span></div>
         </div>
       </div>
 
-      <div className="wrap trajetoria__foot">
+      <div className="wrap trajetoria__signoff">
         <div className="trajetoria__sprig" aria-hidden="true">
           {/* ORN:raminho */}
           <svg className="orn orn--raminho" viewBox="0 0 300 110" aria-hidden="true" focusable="false">

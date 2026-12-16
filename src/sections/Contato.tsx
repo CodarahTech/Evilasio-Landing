@@ -28,8 +28,22 @@ export function Contato() {
         {/* /ORN */}
       </div>
       <div className="wrap">
-        <h2 className="h2 h2--xl" id="contato-title" data-split="">Agende um <em>atendimento</em></h2>
-        <p className="contato__lead" data-reveal="">O atendimento pode ser presencial, mediante agendamento, ou online. Fale por um dos canais abaixo para combinar data e horário.</p>
+        <div className="contato__intro">
+          <div className="contato__copy">
+            <h2 className="h2 h2--xl" id="contato-title" data-split="">Agende um <em>atendimento</em></h2>
+            <p className="contato__lead" data-reveal="">O atendimento pode ser presencial, mediante agendamento, ou online. Fale por um dos canais abaixo para combinar data e horário.</p>
+          </div>
+          <img
+            className="contato__gravura"
+            src="/img/gravura-justica-contato.webp"
+            width={1080}
+            height={720}
+            loading="lazy"
+            decoding="async"
+            alt=""
+            data-reveal=""
+          />
+        </div>
 
         <dl className="canais">
           <div className="canal" data-reveal="">
@@ -51,18 +65,9 @@ export function Contato() {
           </div>
           <div className="canal" data-reveal="">
             <dt>Localização</dt>
-            <dd><span className="canal__text">Cruzeiro do Sul, Acre · presencial com agendamento ou online</span></dd>
+            <dd><span className="canal__text">Cruzeiro do Sul — Acre</span></dd>
           </div>
         </dl>
-      </div>
-      <div className="contato__rio" aria-hidden="true">
-        {/* ORN:rio */}
-        <svg className="orn orn--rio" viewBox="0 0 1440 120" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
-          <path className="orn-river" d="M0 42.4C6 43.2 24 45.8 36 46.8C48 47.8 60 48.4 72 48.5C84 48.5 96 47.9 108 47.3C120 46.7 132 45.6 144 44.9C156 44.1 168 43.3 180 42.9C192 42.5 204 42.4 216 42.4C228 42.3 240 42.7 252 42.6C264 42.6 276 42.6 288 42.2C300 41.7 312 40.8 324 39.8C336 38.7 348 37 360 35.7C372 34.4 384 32.7 396 31.7C408 30.7 420 29.9 432 29.9C444 29.8 456 30.4 468 31.3C480 32.2 492 33.9 504 35.3C516 36.7 528 38.6 540 39.8C552 41.1 564 42.2 576 42.9C588 43.6 600 43.7 612 43.8C624 43.9 636 43.5 648 43.4C660 43.3 672 43.1 684 43.2C696 43.4 708 43.9 720 44.4C732 45 744 45.9 756 46.5C768 47 780 47.7 792 47.7C804 47.7 816 47.4 828 46.5C840 45.7 852 44.2 864 42.6C876 41.1 888 39 900 37.3C912 35.7 924 34 936 33C948 32 960 31.4 972 31.3C984 31.2 996 31.8 1008 32.5C1020 33.1 1032 34.3 1044 35.1C1056 35.9 1068 36.8 1080 37.3C1092 37.8 1104 37.9 1116 38C1128 38.1 1140 37.8 1152 37.8C1164 37.9 1176 37.8 1188 38.3C1200 38.7 1212 39.5 1224 40.5C1236 41.5 1248 43.1 1260 44.4C1272 45.7 1284 47.4 1296 48.3C1308 49.2 1320 50 1332 50.1C1344 50.1 1356 49.6 1368 48.6C1380 47.7 1392 46 1404 44.6C1416 43.1 1434 40.7 1440 39.9" pathLength="1" />
-          <path className="orn-river" d="M60 68.2C66 67.8 84 66.4 96 65.8C108 65.2 120 64.8 132 64.6C144 64.4 156 64.6 168 64.5C180 64.5 192 64.6 204 64.3C216 64 228 63.6 240 62.8C252 62.1 264 61 276 60C288 59 300 57.7 312 57C324 56.3 336 55.6 348 55.6C360 55.6 372 56.1 384 56.9C396 57.7 408 59.2 420 60.5C432 61.8 444 63.6 456 64.8C468 66 480 67.2 492 67.9C504 68.5 516 68.8 528 68.8C540 68.9 552 68.4 564 68.2C576 68 588 67.5 600 67.4C612 67.3 624 67.3 636 67.5C648 67.7 660 68.2 672 68.5C684 68.8 696 69.3 708 69.3C720 69.3 732 69.1 744 68.4C756 67.8 768 66.6 780 65.3C792 64.1 804 62.3 816 61C828 59.6 840 58.1 852 57.2C864 56.4 876 55.8 888 55.8C900 55.7 912 56.3 924 57C936 57.7 948 58.9 960 59.8C972 60.7 984 61.8 996 62.4C1008 63.1 1020 63.5 1032 63.7C1044 64 1056 63.8 1068 63.9C1080 63.9 1092 63.8 1104 64C1116 64.3 1128 64.7 1140 65.4C1152 66 1164 67.1 1176 68C1188 69 1200 70.2 1212 70.9C1224 71.6 1236 72.3 1248 72.3C1260 72.3 1272 71.8 1284 71C1296 70.2 1308 68.7 1320 67.4C1332 66 1350 63.7 1356 63" pathLength="1" />
-          <path className="orn-river" d="M220 83.8C226 83.5 244 82.3 256 81.9C268 81.5 280 81.3 292 81.5C304 81.8 316 82.5 328 83.4C340 84.3 352 85.7 364 86.9C376 88 388 89.5 400 90.4C412 91.4 424 92.2 436 92.6C448 93 460 93 472 92.9C484 92.7 496 92.2 508 91.8C520 91.5 532 91 544 90.8C556 90.6 568 90.6 580 90.7C592 90.7 604 91.1 616 91.2C628 91.3 640 91.5 652 91.4C664 91.2 676 90.8 688 90.2C700 89.5 712 88.4 724 87.3C736 86.3 748 84.9 760 83.9C772 82.9 784 81.8 796 81.4C808 80.9 820 80.8 832 81C844 81.2 856 82 868 82.8C880 83.6 892 84.8 904 85.6C916 86.5 928 87.4 940 88C952 88.5 964 88.9 976 89C988 89.2 1000 89.1 1012 89.1C1024 89.1 1036 89 1048 89.2C1060 89.3 1072 89.7 1084 90.2C1096 90.7 1108 91.5 1120 92.2C1132 92.8 1144 93.6 1156 94C1168 94.3 1180 94.6 1192 94.3C1204 94.1 1222 92.8 1228 92.5" pathLength="1" />
-        </svg>
-        {/* /ORN */}
       </div>
     </section>
   );

@@ -2,7 +2,7 @@ import { useEffect, type RefObject } from 'react';
 import { ensureScrollTrigger, gsap, isMotionEnabled, safeEffect, ScrollTrigger } from '../lib/motion';
 
 function initReveals(root: HTMLElement) {
-  const elements = Array.from(root.querySelectorAll('[data-reveal]:not(.tl-item)'));
+  const elements = Array.from(root.querySelectorAll('[data-reveal]'));
   if (!elements.length) return;
 
   const context = gsap.context(() => {
@@ -91,88 +91,41 @@ function initSteps(root: HTMLElement, motion: boolean) {
   };
 }
 
-function initTimeline(root: HTMLElement) {
-  const pin = root.querySelector('[data-pin]');
-  const track = root.querySelector('[data-pin-track]');
-  const viewport = root.querySelector('[data-pin-viewport]');
-  const engraving = root.querySelector('[data-pin-gravura]');
-  const progress = root.querySelector('[data-pin-progress]');
-  if (!pin || !track || !viewport || !engraving || !progress) return;
-
-  const items = Array.from(track.querySelectorAll('.tl-item'));
-  const media = gsap.matchMedia();
-  media.add({
-    desktop: '(min-width: 1024px) and (min-height: 600px)',
-    mobile: '(max-width: 1023px), (max-height: 599px)',
-  }, (context) => {
-    if (!context.conditions?.desktop) {
-      gsap.set(items, { opacity: 0, y: 28 });
-      ScrollTrigger.batch(items, {
-        start: 'top 90%',
-        once: true,
-        onEnter: (batch) => {
-          context.add(() => {
-            gsap.to(batch, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08 });
-          });
+function initTimeline(root: HTMLElement, motion: boolean) {
+  const entries = root.querySelectorAll('.tl-item');
+  const markers = gsap.context(() => {
+    entries.forEach((entry) => {
+      ScrollTrigger.create({
+        trigger: entry,
+        start: 'top 68%',
+        onEnter: () => entry.classList.add('is-lit'),
+        onLeaveBack: () => entry.classList.remove('is-lit'),
+        onRefresh: (trigger) => {
+          entry.classList.toggle('is-lit', trigger.scroll() >= trigger.start);
         },
       });
-      return;
-    }
-
-    gsap.set(items, { opacity: 0, y: 40 });
-    const shown = new Set<Element>();
-    const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-    const check = () => {
-      const bounds = viewport.getBoundingClientRect();
-      items.forEach((item) => {
-        const { left, top } = item.getBoundingClientRect();
-        const visible = left < bounds.right - bounds.width * 0.1 && top < window.innerHeight * 0.88;
-        if (visible && !shown.has(item)) {
-          shown.add(item);
-          context.add(() => {
-            gsap.to(item, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', overwrite: true });
-          });
-        } else if (!visible && shown.has(item) && left > bounds.right) {
-          shown.delete(item);
-          context.add(() => {
-            gsap.to(item, { opacity: 0, y: 40, duration: 0.5, ease: 'power2.in', overwrite: true });
-          });
-        }
-      });
-    };
-
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: pin,
-        start: 'top top',
-        end: () => '+=' + (distance() + window.innerHeight * 0.5),
-        pin: true,
-        scrub: 1,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-      },
-    })
-      .to(track, { x: () => -distance(), duration: 1 }, 0)
-      .fromTo(engraving, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.8 }, 0.08)
-      .fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: 1 }, 0);
-
-    let near = false;
-    const tick = () => {
-      if (near) check();
-    };
-    ScrollTrigger.create({
-      trigger: root,
-      start: 'top bottom',
-      end: 'bottom top',
-      onToggle: (trigger) => { near = trigger.isActive; },
-      onRefresh: check,
     });
-    gsap.ticker.add(tick);
-    return () => gsap.ticker.remove(tick);
   }, root);
 
-  return () => media.revert();
+  const engraving = root.querySelector('[data-journey-engraving]');
+  const story = root.querySelector('.trajetoria__story');
+  const media = gsap.matchMedia();
+  if (motion && engraving && story) {
+    media.add('(min-width: 900px) and (min-height: 640px)', () => {
+      gsap.fromTo(engraving, { opacity: 1 }, {
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: story, start: 'top 80%', once: true },
+      });
+    }, root);
+  }
+
+  return () => {
+    media.revert();
+    markers.revert();
+    entries.forEach((entry) => entry.classList.remove('is-lit'));
+  };
 }
 
 export function useRevealContent(section: RefObject<HTMLElement | null>, mode: 'reveals' | 'steps' | 'timeline') {
@@ -181,12 +134,11 @@ export function useRevealContent(section: RefObject<HTMLElement | null>, mode: '
     if (!root) return;
 
     const motion = isMotionEnabled();
-    if (motion) ensureScrollTrigger();
+    if (motion || mode === 'timeline') ensureScrollTrigger();
     if (mode === 'steps') return initSteps(root, motion);
-    if (!motion) return;
 
-    const revertReveals = initReveals(root);
-    const revertTimeline = mode === 'timeline' ? initTimeline(root) : undefined;
+    const revertReveals = motion ? initReveals(root) : undefined;
+    const revertTimeline = mode === 'timeline' ? initTimeline(root, motion) : undefined;
     return () => {
       revertTimeline?.();
       revertReveals?.();
