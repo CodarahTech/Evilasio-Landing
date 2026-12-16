@@ -14,21 +14,25 @@ export function Hero() {
           <p className="hero__eyebrow" data-hero-fade="">
             Advogado · OAB/AC 7374
           </p>
-          <h1 className="hero__title" id="hero-title">
-            <span className="mask">
-              <span className="mask__in">Raimundo</span>
-            </span>
-            <span className="mask">
-              <span className="mask__in">
-                <em>Evilásio</em>
+          <h1 className="hero__title" id="hero-title" aria-label="Raimundo Evilásio Lima dos Santos">
+            <span className="hero__name-line">
+              <span className="mask">
+                <span className="mask__in">Raimundo</span>
+              </span>
+              <span className="mask">
+                <span className="mask__in">
+                  <em>Evilásio</em>
+                </span>
               </span>
             </span>
-            <span className="mask">
-              <span className="mask__in">Lima dos</span>
-            </span>
-            <span className="mask">
-              <span className="mask__in">
-                <em>Santos</em>
+            <span className="hero__name-line">
+              <span className="mask">
+                <span className="mask__in">Lima dos</span>
+              </span>
+              <span className="mask">
+                <span className="mask__in">
+                  <em>Santos</em>
+                </span>
               </span>
             </span>
           </h1>

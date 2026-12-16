@@ -28,7 +28,7 @@ export function Faixa() {
               ✦
             </span>
           </span>{' '}
-          <span className="faixa__item">
+          <span className="faixa__item faixa__item--modalidade">
             Atendimento presencial e online{' '}
             <span className="faixa__star" aria-hidden="true">
               ✦

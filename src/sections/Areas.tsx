@@ -29,8 +29,8 @@ export function Areas() {
         </svg>
         {/* /ORN */}
       </div>
-      <div className="wrap">
-        <header className="section-head">
+      <div className="wrap areas__layout">
+        <header className="areas__head">
           <h2 className="h2" id="areas-title" data-split="">Áreas de <em>atuação</em></h2>
           <p className="section-head__lead" data-reveal="">Orientação jurídica e acompanhamento de processos, na via judicial e extrajudicial.</p>
         </header>
@@ -130,6 +130,15 @@ export function Areas() {
             </li>
           </ul>
         </div>
+        <img
+          className="areas__gravura"
+          src="/img/gravura-balanca-justica.webp"
+          width={1200}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          alt=""
+        />
       </div>
     </section>
   );

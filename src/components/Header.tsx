@@ -8,10 +8,11 @@ export function Header() {
   return (
     <header className="site-header" data-header="">
       <a className="wordmark" href="#topo">
-        <span className="wordmark__name">
-          <span>Evilásio</span> <span>Santos</span>
+        <span className="brand-symbol wordmark__symbol" aria-hidden="true" />
+        <span className="wordmark__text">
+          <span className="wordmark__name">Evilásio <em>Santos</em></span>
+          <span className="wordmark__sub">Advocacia · OAB/AC 7374</span>
         </span>
-        <span className="wordmark__sub">Advocacia · OAB/AC 7374</span>
         <span className="sr-only">, voltar ao início</span>
       </a>
 

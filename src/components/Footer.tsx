@@ -4,7 +4,7 @@ export function Footer() {
   useFooterFit();
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="rodape">
       <div className="wrap">
         <p className="footer-mark" data-footer-mark="">
           <span className="sr-only">Evilásio Santos</span>

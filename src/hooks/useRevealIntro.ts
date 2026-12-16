@@ -250,8 +250,7 @@ export function useRevealShared(): void {
           if (
             svg.closest('.hero') ||
             svg.closest('.menu') ||
-            svg.closest('.destaque') ||
-            svg.closest('.timeline__rio')
+            svg.closest('.destaque')
           ) {
             return;
           }

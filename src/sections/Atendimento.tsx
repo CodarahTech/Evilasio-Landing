@@ -8,8 +8,17 @@ export function Atendimento() {
   return (
     <section className="atendimento section" id="atendimento" ref={section} aria-labelledby="atendimento-title" tabIndex={-1}>
       <div className="wrap">
-        <header className="section-head section-head--stack">
+        <header className="section-head atendimento__head">
           <h2 className="h2" id="atendimento-title" data-split="">Como funciona o atendimento</h2>
+          <img
+            className="atendimento__gravura"
+            src="/img/gravura-documentos-juridicos.webp"
+            width={1200}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
         </header>
 
         <div className="steps" data-steps="">
