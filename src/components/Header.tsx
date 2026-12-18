@@ -41,33 +41,21 @@ export function Header() {
         </ul>
       </nav>
 
-      <div className="site-header__actions">
-        <a
-          className="btn btn--solid btn--sm"
-          href="https://wa.me/5568999587701"
-          target="_blank"
-          rel="noopener"
-          data-roll=""
-          data-magnetic=""
-        >
-          WhatsApp
-        </a>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="menu"
-          data-menu-toggle=""
-        >
-          <span className="menu-toggle__label" data-menu-label="">
-            Menu
-          </span>
-          <span className="menu-toggle__icon" aria-hidden="true">
-            <i />
-            <i />
-          </span>
-        </button>
-      </div>
+      <button
+        className="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+        data-menu-toggle=""
+      >
+        <span className="menu-toggle__label" data-menu-label="">
+          Menu
+        </span>
+        <span className="menu-toggle__icon" aria-hidden="true">
+          <i />
+          <i />
+        </span>
+      </button>
     </header>
   );
 }
