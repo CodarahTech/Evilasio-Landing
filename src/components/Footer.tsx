@@ -96,12 +96,6 @@ export function Footer() {
             </li>
           </ul>
         </div>
-        <p className="footer-credit">
-          <a href="https://codaratech.com.br" target="_blank" rel="noopener">
-            <img src="/img/codara-arara.svg" width={18} height={18} alt="" />
-            Desenvolvido por Codara Tech
-          </a>
-        </p>
       </div>
     </footer>
   );
