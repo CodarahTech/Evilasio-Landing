@@ -17,6 +17,7 @@
   --tinta: #1e0a0d;
   --tinta-2: #4d3b3d;       /* texto secundário sobre papel (≈ 9:1) */
   --linha: rgba(65, 5, 16, 0.22);
+  --moldura-retrato: 0 0 0 1px var(--linha), 0 0 0 9px var(--papel), 0 0 0 10px rgba(65, 5, 16, 0.12);
 
   --serif: "Bodoni Moda", "Bodoni 72", "Didot", Georgia, serif;
   --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -212,8 +213,6 @@ button:focus-visible > .roll .roll__c { transform: translateY(-1.3em); }
 .btn:focus-visible::before { transform: translateY(0); }
 .btn--line:focus-visible { color: var(--papel); }
 
-.btn--sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
-
 /* ---------- Cabeçalho ---------- */
 .site-header {
   position: fixed;
@@ -310,8 +309,6 @@ button:focus-visible > .roll .roll__c { transform: translateY(-1.3em); }
 .site-nav a:hover::after,
 .site-nav a.is-active::after { transform: scaleX(1); transform-origin: left; }
 
-.site-header__actions { display: flex; align-items: center; gap: 12px; }
-
 .menu-toggle {
   display: none;
   align-items: center;
@@ -346,6 +343,15 @@ button:focus-visible > .roll .roll__c { transform: translateY(-1.3em); }
 /* sem JS, o menu mobile não existe: os links ficam visíveis */
 html:not(.js) .menu-toggle { display: none !important; }
 
+@media (min-width: 900px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .site-header .wordmark { justify-self: start; }
+  .site-nav a { font-size: 16px; }
+}
+
 @media (max-width: 899px) {
   :root { --header-h: 72px; }
   .wordmark__symbol { width: 43px; }
@@ -362,9 +368,6 @@ html:not(.js) .menu-toggle { display: none !important; }
   .wordmark__symbol { width: 35px; }
   .wordmark__name { font-size: 17px; }
   .wordmark__sub { white-space: normal; }
-  .site-header__actions { gap: 4px; }
-  .btn--sm { padding: 0 14px; }
-  .site-header__actions .btn--sm { padding-inline: 10px; }
   .menu-toggle { padding-left: 8px; }
 }
 
@@ -373,7 +376,6 @@ html:not(.js) .menu-toggle { display: none !important; }
 .site-header.is-menu-open::before { opacity: 0; }
 .site-header.is-menu-open .wordmark,
 .site-header.is-menu-open .wordmark__sub { color: var(--papel); }
-.site-header.is-menu-open .btn--solid { --bg: var(--papel); --fg: var(--vinho); --fill: var(--papel-2); border-color: var(--papel); }
 
 /* ---------- Menu em tela cheia ---------- */
 .menu {
@@ -502,33 +504,23 @@ html:not(.js) .menu-toggle { display: none !important; }
 }
 
 .hero__media {
-  position: relative;
+  display: grid;
+  place-items: center;
   width: min(100%, 600px);
   justify-self: end;
-  aspect-ratio: 680 / 900;
 }
-.hero__media > .orn {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-/* posição do arco dentro do sistema de coordenadas do SVG (680×900) */
 .arch {
-  position: absolute;
-  left: 17.647%;
-  top: 12.222%;
-  width: 64.706%;
-  height: 73.333%;
-  border-radius: 50% 50% 0 0 / 33.333% 33.333% 0 0;
+  position: relative;
+  width: 97%;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: transparent;
+  background: var(--papel);
+  box-shadow: var(--moldura-retrato);
   transform: translateZ(0);
 }
 .arch__plx {
   position: absolute;
-  inset: -7% 0;
+  inset: -25% -13% -18%;
 }
 .arch img {
   position: absolute;
@@ -582,6 +574,18 @@ html:not(.js) .menu-toggle { display: none !important; }
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
+@media (min-width: 900px) {
+  .hero {
+    padding-top: calc(var(--header-h) + clamp(20px, 3svh, 40px));
+    padding-bottom: clamp(54px, 8svh, 76px);
+  }
+  .hero__eyebrow { margin-bottom: clamp(14px, 2.3svh, 30px); }
+  .hero__title { font-size: min(1.7rem + 6.5vw, clamp(2.9rem, 10.8svh, 7.6rem)); }
+  .hero__lead { max-width: 42ch; margin-top: clamp(16px, 2.7svh, 32px); }
+  .hero__ctas { margin-top: clamp(18px, 3svh, 35px); }
+  .hero__media { width: min(100%, 600px, max(250px, (100svh - var(--header-h) - 105px) * .79)); }
+}
+
 @media (max-width: 899px) {
   .hero { min-height: 0; padding-bottom: 96px; }
   .hero__grid { grid-template-columns: 1fr; gap: 24px; }
@@ -590,6 +594,9 @@ html:not(.js) .menu-toggle { display: none !important; }
 }
 @media (max-width: 480px) {
   .hero__ctas .btn { width: 100%; }
+}
+@media (max-width: 640px) and (max-height: 720px) {
+  .hero__ctas .btn { min-height: 46px; }
 }
 
 /* ==========================================================================
@@ -748,7 +755,6 @@ h1, h2, h3,
   width: 100%;
   max-width: 520px;
 }
-.areas__figure > .orn { position: absolute; inset: 0; height: 100%; pointer-events: none; }
 .plate {
   position: absolute;
   left: 13.333%;
@@ -757,7 +763,7 @@ h1, h2, h3,
   height: 80.488%;
   overflow: hidden;
   background: var(--papel);
-  box-shadow: 0 0 0 1px var(--linha), 0 0 0 9px var(--papel), 0 0 0 10px rgba(65, 5, 16, 0.12);
+  box-shadow: var(--moldura-retrato);
 }
 .plate img {
   position: absolute;
@@ -1079,6 +1085,7 @@ html.motion .step__num:not(.is-lit) {
   justify-self: center;
   overflow: hidden;
   background: var(--papel-2);
+  box-shadow: var(--moldura-retrato);
 }
 .trajetoria__figure img {
   position: absolute;
@@ -1397,7 +1404,6 @@ html.motion .hero .mask__in { transform: translateY(112%); }
 html.motion [data-hero-fade] { opacity: 0; }
 html.motion .arch__gravura { opacity: 1; clip-path: inset(0 0 100% 0); }
 html.motion .arch__foto { opacity: 0; transform: scale(1.08); }
-html.motion .hero .orn path { stroke-dasharray: 1 2; stroke-dashoffset: 1.02; }
 html.motion [data-split]:not(.is-split-ready) { opacity: 0; }
 
 /* Lenis */
@@ -1441,13 +1447,12 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 640px) {
   :root { --section: clamp(56px, 14vw, 80px); }
 
-  .site-header__actions .btn--sm { min-height: 44px; }
   .menu-toggle { min-width: 44px; min-height: 44px; justify-content: center; }
 
-  .hero { padding-top: calc(var(--header-h) + 22px); padding-bottom: 68px; }
+  .hero { padding-top: calc(var(--header-h) + 16px); padding-bottom: 68px; }
   .hero__grid {
     grid-template-areas: "credential" "name" "portrait" "summary" "actions";
-    gap: clamp(12px, 3.6vw, 22px);
+    gap: clamp(11px, 3vw, 18px);
   }
   .hero__text { display: contents; }
   .hero__eyebrow { grid-area: credential; margin: 0; }
@@ -1462,12 +1467,13 @@ html.lenis, html.lenis body { height: auto; }
   .hero__name-line .mask:nth-child(2) { padding-left: 0; }
   .hero__media {
     grid-area: portrait;
-    width: min(100%, 322px);
+    width: min(100%, 298px, max(174px, (100svh - 450px) * .81));
     order: 0;
-    margin-block: -2px -4px;
+    margin-block: 2px -2px;
   }
+  .hero__media .arch { aspect-ratio: 19 / 24; }
   .hero__lead { grid-area: summary; max-width: 39ch; margin: 0; }
-  .hero__ctas { grid-area: actions; margin-top: 4px; }
+  .hero__ctas { grid-area: actions; gap: 9px; margin-top: 2px; }
   .scroll-cue { bottom: 12px; }
   .scroll-cue__line { height: 24px; }
 
@@ -1494,12 +1500,10 @@ html.lenis, html.lenis body { height: auto; }
   .step__title { padding-top: 7px; margin-bottom: 7px; }
 
   .trajetoria__figure {
-    width: min(100% - 10px, 380px);
-    aspect-ratio: 4 / 3;
-    outline: 1px solid var(--linha);
-    outline-offset: 4px;
+    width: min(100%, 380px);
+    aspect-ratio: 5 / 6;
   }
-  .trajetoria__figure img { object-position: 50% 16%; }
+  .trajetoria__figure img { object-position: 50% 30%; }
 
   .contato__intro { gap: 18px; }
   .contato__gravura { width: min(68%, 250px); justify-self: end; }

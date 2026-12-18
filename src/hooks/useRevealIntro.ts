@@ -23,24 +23,11 @@ export function useHeroIntro(rootRef: RefObject<HTMLElement | null>): void {
       ensureScrollTrigger();
 
       ctx = gsap.context(() => {
-        const svg = root.querySelector('.orn');
-        const stems = svg ? Array.from(svg.querySelectorAll('.orn-stem, .orn-frame')) : [];
-        const leaves = svg ? Array.from(svg.querySelectorAll('.orn-leaf, .orn-fruit')) : [];
-        const rivers = svg ? Array.from(svg.querySelectorAll('.orn-river')) : [];
         const grav = root.querySelector('.arch__gravura');
         const foto = root.querySelector('.arch__foto');
         const header = document.querySelector('[data-header]');
 
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 });
-        if (stems.length) {
-          tl.to(stems, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut', stagger: 0.12 }, 0);
-        }
-        if (leaves.length) {
-          tl.to(leaves, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.out', stagger: 0.024 }, 0.35);
-        }
-        if (rivers.length) {
-          tl.to(rivers, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.12 }, 0.5);
-        }
         tl.to(root.querySelectorAll('.mask__in'), { y: 0, yPercent: 0, duration: 1.25, stagger: 0.12 }, 0.2);
 
         if (grav) {
