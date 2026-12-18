@@ -1386,8 +1386,29 @@ html:not(.js) .copy { display: none; }
 .footer-info__links a { display: inline-block; padding-block: 6px; }
 .footer-info__links a:hover { color: var(--oliva-clara); }
 
+.footer-credit {
+  margin-top: 16px;
+  color: rgba(238, 235, 227, 0.78);
+  font-size: 14px;
+  text-align: right;
+}
+.footer-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+.footer-credit img { color-scheme: dark; }
+.footer-credit a:hover,
+.footer-credit a:focus-visible {
+  color: var(--papel);
+  text-decoration: underline;
+}
+.footer-credit a:focus-visible { outline-color: var(--oliva-clara); }
+
 @media (max-width: 760px) {
   .footer-info { grid-template-columns: 1fr; }
+  .footer-credit { text-align: left; }
 }
 
 /* ---------- Cursor (ponto oliva, só desktop com mouse) ---------- */
